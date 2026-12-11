@@ -1,20 +1,16 @@
 
-from flask import Flask, jsonify
+from flask import Flask
 from flask_cors import CORS
 
-app = Flask(__name__)
+from config.settings import Config
+from routes.health import health_bp
 
-# Allow frontend to communicate with backend
+app = Flask(__name__)
+app.config.from_object(Config)
+
 CORS(app)
 
-
-@app.route("/api/health", methods=["GET"])
-def health():
-    return jsonify({
-        "status": "success",
-        "message": "NEXORA backend is running!"
-    })
-
+app.register_blueprint(health_bp)
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=app.config["DEBUG"], port=app.config["PORT"])
